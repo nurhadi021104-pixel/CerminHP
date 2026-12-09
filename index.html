@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Cermin Kamera Live</title>
+<link rel="stylesheet" href="/style.css">
+</head>
+<body>
+<main class="shell">
+  <header>
+    <div class="eyebrow">RUANG SIARAN PRIVAT</div>
+    <h1>CERMIN <span>LIVE</span></h1>
+    <p class="muted">Siaran kamera hanya dapat dilihat administrator setelah persetujuan pengguna.</p>
+  </header>
+
+  <nav class="tabs" aria-label="Pilih halaman">
+    <button class="tab active" id="userTab">Pengguna</button>
+    <button class="tab" id="adminTab">Administrator</button>
+  </nav>
+
+  <section id="userPanel" class="panel">
+    <h2>Masuk sebagai pengguna</h2>
+    <label for="displayName">Nama panggilan</label>
+    <input id="displayName" maxlength="32" placeholder="Contoh: Sandi" autocomplete="nickname">
+    <div class="consent">
+      <label class="checkline">
+        <input type="checkbox" id="consent">
+        <span>Saya memahami bahwa administrator dapat meminta melihat kamera saya secara langsung. Kamera hanya akan aktif setelah saya menyetujui permintaan tersebut, dan saya dapat menghentikan siaran kapan saja.</span>
+      </label>
+    </div>
+    <button class="primary" id="joinUser">Setuju & masuk ruang</button>
+    <p id="userStatus" class="status" aria-live="polite">Belum terhubung.</p>
+
+    <div id="watchPrompt" class="notice hidden">
+      <h3>Permintaan melihat kamera</h3>
+      <p>Administrator meminta melihat siaran kamera Anda. Jika menerima, Chrome akan meminta izin kamera.</p>
+      <div class="actions">
+        <button class="primary" id="acceptWatch">Izinkan & mulai kamera</button>
+        <button class="danger" id="declineWatch">Tolak</button>
+      </div>
+    </div>
+
+    <div id="liveUser" class="hidden">
+      <div class="live-label"><span class="dot"></span> SIARAN KAMERA AKTIF</div>
+      <video id="localVideo" autoplay playsinline muted></video>
+      <button class="danger full" id="stopUser">Hentikan siaran</button>
+    </div>
+  </section>
+
+  <section id="adminPanel" class="panel hidden">
+    <h2>Dashboard administrator</h2>
+    <label for="adminPassword">Kata sandi administrator</label>
+    <input id="adminPassword" type="password" placeholder="Masukkan kata sandi admin" autocomplete="current-password">
+    <button class="primary" id="joinAdmin">Masuk dashboard</button>
+    <p id="adminStatus" class="status" aria-live="polite">Belum terhubung.</p>
+    <div id="adminArea" class="hidden">
+      <h3>Pengguna di ruang siaran</h3>
+      <p class="muted small">Pilih “Minta akses”. Pengguna harus menyetujui dari perangkatnya sebelum video dapat ditampilkan.</p>
+      <div id="people" class="people"><p class="muted">Belum ada pengguna.</p></div>
+      <div class="viewer">
+        <div class="viewer-head"><strong>Tampilan siaran</strong><span id="viewerState" class="muted small">Belum ada siaran dipilih</span></div>
+        <video id="remoteVideo" autoplay playsinline></video>
+        <button class="danger full" id="stopAdmin" disabled>Hentikan tayangan</button>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <p>Privasi: tidak ada rekaman otomatis, tidak ada akses kamera jarak jauh, dan tidak ada audio.</p>
+  </footer>
+</main>
+<script src="/socket.io/socket.io.js"></script>
+<script src="/app.js"></script>
+</body>
+</html>
